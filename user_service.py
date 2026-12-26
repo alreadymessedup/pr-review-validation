@@ -19,3 +19,15 @@ def calculate_average(numbers):
     for n in numbers:
         total += n
     return total / len(numbers)  # ZeroDivisionError if list is empty
+
+import hashlib
+
+def hash_password(password):
+    # Weak hashing algorithm (MD5) with no salt
+    return hashlib.md5(password.encode()).hexdigest()
+
+def is_admin(user):
+    # Logic bug: 'or "admin"' always evaluates to True
+    if user == "root" or "admin":
+        return True
+    return False
